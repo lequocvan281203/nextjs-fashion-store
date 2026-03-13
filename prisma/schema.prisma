@@ -1,0 +1,167 @@
+// ========================
+// DATABASE
+// ========================
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+
+// ========================
+// USER
+// ========================
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  password  String
+  name      String?
+  phone     String?
+  address   String?
+  role      String   @default("user") // user | admin
+
+  cart      Cart?
+  orders    Order[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// ========================
+// CATEGORY (đa cấp)
+// ========================
+model Category {
+  id          Int        @id @default(autoincrement())
+  name        String
+  slug        String     @unique
+  description String?
+  image       String?
+  isActive    Boolean    @default(true)
+
+  parentId    Int?
+  parent      Category?  @relation("CategoryTree", fields: [parentId], references: [id])
+  children    Category[] @relation("CategoryTree")
+
+  products    Product[]
+
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+}
+
+// ========================
+// PRODUCT
+// ========================
+model Product {
+  id          Int       @id @default(autoincrement())
+  name        String
+  slug        String    @unique
+  description String?
+  basePrice   Float
+  isActive    Boolean   @default(true)
+
+  categoryId  Int
+  category    Category  @relation(fields: [categoryId], references: [id])
+
+  images      ProductImage[]
+  variants    ProductVariant[]
+
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+// ========================
+// PRODUCT IMAGE
+// ========================
+model ProductImage {
+  id        Int     @id @default(autoincrement())
+  url       String
+  productId Int
+  product   Product @relation(fields: [productId], references: [id])
+}
+
+// ========================
+// PRODUCT VARIANT (size + color)
+// ========================
+model ProductVariant {
+  id        Int     @id @default(autoincrement())
+  productId Int
+  product   Product @relation(fields: [productId], references: [id])
+
+  size      String   // S, M, L, XL
+  color     String   // Black, White, Red
+  stock     Int
+  price     Float?   // nếu khác basePrice
+  isActive  Boolean  @default(true)
+
+  cartItems  CartItem[]
+  orderItems OrderItem[]
+
+  @@unique([productId, size, color])
+}
+
+// ========================
+// CART
+// ========================
+model Cart {
+  id     Int   @id @default(autoincrement())
+  userId Int   @unique
+  user   User  @relation(fields: [userId], references: [id])
+
+  items  CartItem[]
+}
+
+// ========================
+// CART ITEM
+// ========================
+model CartItem {
+  id        Int            @id @default(autoincrement())
+  cartId    Int
+  cart      Cart           @relation(fields: [cartId], references: [id])
+
+  variantId Int
+  variant   ProductVariant @relation(fields: [variantId], references: [id])
+
+  quantity  Int
+}
+
+// ========================
+// ORDER
+// ========================
+model Order {
+  id            Int      @id @default(autoincrement())
+  userId        Int
+  user          User     @relation(fields: [userId], references: [id])
+
+  status        String   @default("Pending")
+  total         Float
+
+  receiverName  String
+  phone         String
+  address       String
+
+  paymentMethod String   // COD | VNPAY | MOMO
+  paymentStatus String   // Pending | Paid | Failed
+
+  items         OrderItem[]
+
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+// ========================
+// ORDER ITEM
+// ========================
+model OrderItem {
+  id        Int            @id @default(autoincrement())
+  orderId   Int
+  order     Order          @relation(fields: [orderId], references: [id])
+
+  variantId Int
+  variant   ProductVariant @relation(fields: [variantId], references: [id])
+
+  quantity  Int
+  price     Float // snapshot giá tại thời điểm mua
+}

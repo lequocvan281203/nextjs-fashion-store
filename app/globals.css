@@ -1,26 +1,585 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* RESET */
+* {
+  box-sizing: border-box;
 }
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: #f4f6f5;
+}
+
+/* ===== ADMIN LAYOUT ===== */
+
+.admin-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* SIDEBAR */
+.admin-sidebar {
+  width: 240px;
+  background: #1f7a5a;
+  color: white;
+  padding: 20px;
+}
+
+.admin-logo {
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 24px;
+}
+
+.admin-nav a {
+  display: block;
+  padding: 10px 14px;
+  margin-bottom: 8px;
+  border-radius: 10px;
+  color: white;
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+.admin-nav a:hover {
+  background: #f97316;
+  color: #111827;
+}
+
+/* MAIN CONTENT */
+.admin-main {
+  flex: 1;
+  padding: 32px;
+  background: #f5f7f6;
+}
+
+/* CARD */
+.admin-card {
+  background: white;
+  border-radius: 16px;
+  padding: 20px;
+  border: 1px solid #e5e7eb;
+  margin-bottom: 20px;
+}
+
+/* BUTTON */
+.admin-btn {
+  background: #1f7a5a;
+  color: white;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+}
+
+.admin-btn:hover {
+  background: #f97316;
+  color: #111827;
+}
+/* ===== ADMIN HEADER ===== */
+
+.admin-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: #f5f7f6;
+}
+
+.admin-header {
+  height: 64px;
+  background: white;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 0 24px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.admin-header-left {
+  font-size: 16px;
+  font-weight: 600;
+  color: #065f46;
+}
+
+.admin-header-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.admin-user {
+  font-weight: 500;
+  color: #374151;
+}
+
+.admin-logout {
+  background: #ef4444;
+  color: white;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.admin-logout:hover {
+  background: #dc2626;
+}
+
+/* CONTENT */
+.admin-content {
+  padding: 32px;
+}
+/* ===== ADMIN TABLE ===== */
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed; /* 🔥 BẮT BUỘC */
+}
+
+.admin-table th,
+.admin-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: left;
+  font-size: 14px;
+}
+
+.admin-table th {
+  background-color: #f0fdf4;
+  color: #065f46;
+  font-weight: 600;
+}
+
+.admin-table tbody tr:hover {
+  background-color: #f9fafb;
+}
+
+/* ===== ADMIN ACTION BUTTON ===== */
+.admin-action {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.admin-action-edit {
+  background-color: #e0f2fe;
+  color: #0369a1;
+}
+
+.admin-action-edit:hover {
+  background-color: #bae6fd;
+}
+
+.admin-action-child {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.admin-action-child:hover {
+  background-color: #bbf7d0;
+}
+
+.admin-input {
+  width: 100%;
+  border: 1px solid #e5e7eb;
+  padding: 10px 12px;
+  border-radius: 10px;
+  outline: none;
+}
+
+.admin-input:focus {
+  border-color: #1f7a5a;
+}
+
+.admin-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+.admin-action {
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.admin-action-edit {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.admin-action-edit:hover {
+  background: #bae6fd;
+}
+
+.admin-action-child {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.admin-action-child:hover {
+  background: #bbf7d0;
+}
+
+.admin-btn-outline {
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid #d1d5db;
+  background: white;
+}
+/* ===== ADMIN FORM ===== */
+.admin-form {
+  max-width: 720px;
+}
+
+.admin-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.admin-form-group label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+}
+
+.admin-input {
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+.admin-input:focus {
+  outline: none;
+  border-color: #1f7a5a;
+  box-shadow: 0 0 0 3px rgba(31, 122, 90, 0.15);
+}
+
+.admin-form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.admin-btn-secondary {
+  background-color: white;
+  color: #374151;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid #d1d5db;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.admin-btn-secondary:hover {
+  background-color: #f3f4f6;
+}
+
+/* =========================
+   STATUS BADGE
+========================= */
+.admin-status {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* ACTIVE */
+.admin-status-active {
+  background-color: #dcfce7;
+  color: #166534;
+  border-color: #86efac;
+}
+
+.admin-status-active:hover {
+  background-color: #bbf7d0;
+}
+
+/* INACTIVE */
+.admin-status-inactive {
+  background-color: #f3f4f6;
+  color: #374151;
+  border-color: #d1d5db;
+}
+
+.admin-status-inactive:hover {
+  background-color: #e5e7eb;
+}
+.admin-action-delete {
+  background: #fee2e2;
+  color: #b91c1c;
+  border: 1px solid #fca5a5;
+  padding: 6px 12px;
+  border-radius: 10px;
+  font-weight: 500;
+}
+
+.admin-action-delete:hover {
+  background: #fecaca;
+}
+.admin-count {
+  display: inline-flex;
+  min-width: 36px;
+  height: 28px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.admin-count-has {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.admin-count-empty {
+  background: #f1f5f9;
+  color: #64748b;
+}
+/* ===== PRODUCT IMAGE CELL ===== */
+.admin-table td.image-cell {
+  width: 80px;
+  max-width: 80px;
+  height: 80px;
+  vertical-align: middle;
+}
+.admin-image-wrapper {
+  width: 56px;
+  height: 56px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #e5e7eb;
+  background: #f3f4f6;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.admin-image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ===== ACTIONS WRAPPER ===== */
+.admin-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* ===== ACTION BUTTON (CHUNG) ===== */
+.admin-action {
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  border: 1px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+/* EDIT */
+.admin-action-edit {
+  background: #e0f2fe;
+  color: #0369a1;
+  border-color: #7dd3fc;
+}
+
+.admin-action-edit:hover {
+  background: #bae6fd;
+}
+
+/* VARIANT */
+.admin-action-variant {
+  background: #dcfce7;
+  color: #166534;
+  border-color: #86efac;
+}
+
+.admin-action-variant:hover {
+  background: #bbf7d0;
+}
+
+/* DELETE */
+.admin-action-delete {
+  background: #fee2e2;
+  color: #b91c1c;
+  border-color: #fca5a5;
+}
+
+.admin-action-delete:hover {
+  background: #fecaca;
+}
+
+/* ===== PRODUCT IMAGE EDIT ===== */
+.admin-image-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 16px;
+}
+
+.admin-image-item {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1; /* 🔥 luôn vuông */
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #e5e7eb;
+  background: #f9fafb;
+}
+
+.admin-image-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* DELETE IMAGE BUTTON */
+.admin-image-delete {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  background: rgba(239, 68, 68, 0.9);
+  color: white;
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+}
+
+.admin-image-delete:hover {
+  background: #dc2626;
+}
+
+/* UPLOAD INPUT */
+.admin-upload {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.admin-image-wrapper {
+  width: 56px;
+  height: 56px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #e5e7eb;
+  background: #f9fafb;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.admin-image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ===== ORDER STATUS SELECT ===== */
+.admin-select-sm {
+  width: auto !important;
+  min-width: 160px;
+  height: 40px;
+  padding: 0 36px 0 12px;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  font-size: 14px;
+  background: white;
+  cursor: pointer;
+}
+
+.admin-card {
+  width: auto; /* QUAN TRỌNG */
+  min-width: 0;
+}
+
+/* Reset màu cho Admin Theme */
+.admin-theme {
+  background-color: #f8fafc !important; /* Slate 50 */
+  color: #0f172a !important; /* Slate 900 */
+}
+
+.admin-theme h1,
+.admin-theme h2,
+.admin-theme h3,
+.admin-theme p,
+.admin-theme span,
+.admin-theme div,
+.admin-theme label,
+.admin-theme td,
+.admin-theme th {
+  color: #0f172a; /* Ép tất cả chữ trong admin về màu đen đậm */
+}
+
+/* Sidebar giữ màu trắng cho text vì nền sidebar tối */
+.admin-theme aside * {
+  color: white;
+}
+
+/* Các thẻ input trong admin nên có màu chữ đen */
+.admin-theme input,
+.admin-theme select,
+.admin-theme textarea {
+  color: #0f172a !important;
+  background-color: white !important;
+  border: 1px solid #e2e8f0 !important;
+}
+
+/* ===== USER UI ===== */
+.user-card {
+  background: white;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  padding: 16px;
+}
+
+.user-btn {
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-weight: 500;
+  transition: 0.2s;
+}
+
+.user-btn-primary {
+  background: #16a34a;
+  color: white;
+}
+
+.user-btn-primary:hover {
+  background: #15803d;
+}
+
+.user-btn-outline {
+  border: 1px solid #16a34a;
+  color: #16a34a;
+}
+
+.user-btn-outline:hover {
+  background: #f0fdf4;
 }
